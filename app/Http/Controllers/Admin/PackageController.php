@@ -25,7 +25,7 @@ class PackageController extends Controller
         $validated = $request->validate([
             'type' => 'required|in:umroh,haji',
             'name' => 'required|string|max:255',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
             
             // New detailed fields
             'airline' => 'nullable|string|max:255',
@@ -75,7 +75,7 @@ class PackageController extends Controller
         $validated = $request->validate([
             'type' => 'required|in:umroh,haji',
             'name' => 'required|string|max:255',
-            'image' => 'nullable|image|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
             
             'airline' => 'nullable|string|max:255',
             'total_seat' => 'nullable|integer',

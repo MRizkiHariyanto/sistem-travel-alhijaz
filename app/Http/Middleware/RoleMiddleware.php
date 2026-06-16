@@ -15,8 +15,12 @@ class RoleMiddleware
      */
     public function handle(Request $request, Closure $next, string $role): Response
     {
-        if (! $request->user() || $request->user()->role !== $role) {
-            abort(403, 'Unauthorized action.');
+        if (!\Illuminate\Support\Facades\Auth::check()) {
+            return redirect()->route('login');
+        }
+
+        if (\Illuminate\Support\Facades\Auth::user()->role !== $role) {
+            abort(403, 'Akses Ditolak: Anda tidak memiliki otoritas untuk melihat halaman ini.');
         }
 
         return $next($request);

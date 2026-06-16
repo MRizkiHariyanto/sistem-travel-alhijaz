@@ -215,7 +215,6 @@
     
     <footer class="bg-gray-900 mt-12 py-8 text-center text-gray-400 text-sm">
         <div class="max-w-5xl mx-auto px-6">
-            &copy; {{ date('Y') }} Alhijaz Tour & Travel. Semua Hak Cipta Dilindungi.
         </div>
     </footer>
 </body>

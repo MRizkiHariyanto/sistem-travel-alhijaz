@@ -20,36 +20,51 @@
         <div></div>
     </div>
 
-    <!-- 2. Main Navbar -->
-    <nav class="bg-white shadow-md z-40 sticky top-0 w-full py-3 px-4 md:px-8 flex justify-between items-center">
+        <!-- 2. Main Navbar -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 z-40 sticky top-0 w-full py-3 md:py-4 px-4 md:px-8 flex justify-between items-center transition-all duration-300">
         <!-- Kiri (Logo) -->
-        <a href="{{ url('/') }}" class="flex-shrink-0">
-            <img src="{{ asset('images/logo-alhijaz.png') }}" class="h-10" alt="Logo Alhijaz">
+        <a href="{{ url('/') }}" class="flex-shrink-0 group">
+            <img src="{{ asset('images/logo-alhijaz.png') }}" class="h-10 md:h-12 transform group-hover:scale-105 transition-transform duration-300" alt="Logo Alhijaz">
         </a>
         
         <!-- Tengah (Links) -->
-        <div class="hidden md:flex gap-6 text-gray-700 font-medium">
-            <a href="{{ url('/') }}" class="hover:text-red-700 transition">Home</a>
+        <div class="hidden md:flex gap-8 font-bold text-sm tracking-wide uppercase">
+            <a href="{{ url('/') }}" class="relative group text-red-700 transition-colors py-1">
+                Home
+                <span class="absolute left-0 bottom-0 w-full h-0.5 bg-red-700 transition-all duration-300"></span>
+            </a>
 
-            <a href="{{ route('haji-khusus') }}" class="hover:text-red-700 transition">Haji Khusus</a>
-            <a href="{{ route('paket') }}" class="hover:text-red-700 transition">Paket Umrah/Haji</a>
-            <a href="{{ route('badal-umroh') }}" class="hover:text-red-700 transition">Badal Umroh</a>
+            <a href="{{ route('haji-khusus') }}" class="relative group text-gray-700 hover:text-red-700 transition-colors py-1">
+                Haji Khusus
+                <span class="absolute left-0 bottom-0 w-0 group-hover:w-full h-0.5 bg-red-700 transition-all duration-300"></span>
+            </a>
+            <a href="{{ route('badal-umroh') }}" class="relative group text-gray-700 hover:text-red-700 transition-colors py-1">
+                Badal Umroh
+                <span class="absolute left-0 bottom-0 w-0 group-hover:w-full h-0.5 bg-red-700 transition-all duration-300"></span>
+            </a>
+            <a href="{{ route('paket') }}" class="relative group text-gray-700 hover:text-red-700 transition-colors py-1">
+                Paket Umrah/Haji
+                <span class="absolute left-0 bottom-0 w-0 group-hover:w-full h-0.5 bg-red-700 transition-all duration-300"></span>
+            </a>
         </div>
 
         <!-- Kanan (Auth) -->
         <div class="flex items-center gap-4">
             @guest
-                <a href="{{ route('login') }}" class="text-gray-700 hover:text-red-700 font-medium transition">Login Admin</a>
+                <a href="{{ route('login') }}" class="text-sm font-bold text-gray-700 hover:text-red-700 uppercase tracking-wide transition-colors relative group py-1">
+                    Login Admin
+                    <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-red-700 transition-all duration-300 group-hover:w-full"></span>
+                </a>
             @endguest
 
             @auth
                 @if (Auth::user()->role === 'admin')
-                    <a href="{{ route('admin.dashboard') }}" class="bg-red-700 hover:bg-red-800 text-white font-medium px-4 py-2 rounded transition shadow-sm">Panel Admin</a>
+                    <a href="{{ route('admin.dashboard') }}" class="bg-gradient-to-r from-red-700 to-red-800 hover:from-red-800 hover:to-red-900 text-white font-bold text-sm px-5 py-2.5 rounded-full transition-all shadow-[0_4px_14px_0_rgba(185,28,28,0.39)] hover:shadow-[0_6px_20px_rgba(185,28,28,0.23)] transform hover:-translate-y-0.5">Panel Admin</a>
                 @else
-                    <a href="{{ route('dashboard') }}" class="text-gray-700 hover:text-red-700 font-medium transition hidden sm:inline-block">Pesanan Saya</a>
+                    <a href="{{ route('dashboard') }}" class="text-gray-700 hover:text-red-700 font-bold text-sm tracking-wide transition hidden sm:inline-block">Pesanan Saya</a>
                     <form method="POST" action="{{ route('logout') }}" class="inline m-0 p-0">
                         @csrf
-                        <button type="submit" class="text-red-700 hover:text-red-900 font-medium transition border border-red-700 hover:bg-red-50 px-3 py-1.5 rounded">Logout</button>
+                        <button type="submit" class="text-red-700 hover:text-white hover:bg-red-700 font-bold text-sm transition-all border-2 border-red-700 px-4 py-2 rounded-full shadow-sm hover:shadow-md">Logout</button>
                     </form>
                 @endif
             @endauth

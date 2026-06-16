@@ -24,6 +24,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 });
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
+        if (\Illuminate\Support\Facades\Auth::user()->role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+        
         $packages = \App\Models\Package::where('is_active', true)->latest()->take(6)->get();
         return view('dashboard', compact('packages'));
     })->name('dashboard');
