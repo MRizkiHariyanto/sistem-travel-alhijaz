@@ -49,7 +49,7 @@
         </div>
 
         <!-- Kanan (Auth) -->
-        <div class="flex items-center gap-4">
+        <div class="hidden md:flex items-center gap-4">
             @guest
                 <a href="{{ route('login') }}" class="text-sm font-bold text-gray-700 hover:text-red-700 uppercase tracking-wide transition-colors relative group py-1">
                     Login Admin
@@ -69,31 +69,83 @@
                 @endif
             @endauth
         </div>
+
+        <!-- Mobile Menu Button (Hamburger) -->
+        <div class="flex md:hidden items-center">
+            <button id="mobile-menu-btn" type="button" class="text-gray-700 hover:text-red-700 focus:outline-none focus:text-red-700 transition duration-150 ease-in-out p-2">
+                <svg class="h-7 w-7" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-white shadow-lg border-t border-gray-100 flex-col py-4 px-6 gap-4 md:hidden z-50">
+            <!-- Links -->
+            <a href="{{ url('/') }}" class="font-bold text-sm tracking-wide uppercase text-gray-700 hover:text-red-700 transition-colors">Home</a>
+            <a href="{{ route('haji-khusus') }}" class="font-bold text-sm tracking-wide uppercase text-gray-700 hover:text-red-700 transition-colors">Haji Khusus</a>
+            <a href="{{ route('badal-umroh') }}" class="font-bold text-sm tracking-wide uppercase text-gray-700 hover:text-red-700 transition-colors">Badal Umroh</a>
+            <a href="{{ route('paket') }}" class="font-bold text-sm tracking-wide uppercase text-gray-700 hover:text-red-700 transition-colors">Paket Umrah/Haji</a>
+            
+            <hr class="border-gray-100">
+            
+            <!-- Auth -->
+            @guest
+                <a href="{{ route('login') }}" class="font-bold text-sm tracking-wide uppercase text-gray-700 hover:text-red-700 transition-colors">Login Admin</a>
+            @endguest
+
+            @auth
+                @if (Auth::user()->role === 'admin')
+                    <a href="{{ route('admin.dashboard') }}" class="bg-red-700 text-white font-bold text-sm px-5 py-2.5 rounded-full text-center inline-block">Panel Admin</a>
+                @else
+                    <a href="{{ route('dashboard') }}" class="font-bold text-sm tracking-wide uppercase text-gray-700 hover:text-red-700 transition-colors">Pesanan Saya</a>
+                    <form method="POST" action="{{ route('logout') }}" class="w-full">
+                        @csrf
+                        <button type="submit" class="text-red-700 font-bold text-sm text-left">Logout</button>
+                    </form>
+                @endif
+            @endauth
+        </div>
     </nav>
 
+    <!-- Script Hamburger Menu -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            if (btn && menu) {
+                btn.addEventListener('click', function () {
+                    menu.classList.toggle('hidden');
+                    menu.classList.toggle('flex');
+                });
+            }
+        });
+    </script>
+
     <!-- Hero Promo Slider Section -->
-    <section class="w-full bg-gradient-to-b from-red-50 via-white to-white py-6 lg:py-8">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6">
-            <div class="relative w-full h-[150px] sm:h-[200px] md:h-[280px] lg:h-[350px] xl:h-[420px] overflow-hidden rounded-3xl shadow-[0_20px_50px_rgba(185,28,28,0.15)] border-4 border-white group bg-white">
+    <section class="w-full bg-gradient-to-b from-red-50 via-white to-white py-0 md:py-6 lg:py-8">
+        <div class="w-full px-0 md:max-w-4xl md:mx-auto md:px-4 sm:md:px-6">
+            <div class="relative w-full h-[200px] sm:h-[250px] md:h-[280px] lg:h-[350px] xl:h-[420px] overflow-hidden rounded-none md:rounded-3xl shadow-md md:shadow-[0_20px_50px_rgba(185,28,28,0.15)] border-0 md:border-4 border-white group bg-white">
                 
                 <!-- Slide 1 -->
                 <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-100 z-10">
-                    <img src="{{ asset('images/slide-1.jpg') }}" class="w-full h-full object-contain object-center" alt="Promo Slide 1">
+                    <img src="{{ asset('images/slide-1.jpg') }}" class="w-full h-full object-cover md:object-contain object-center" alt="Promo Slide 1">
                 </div>
                 
                 <!-- Slide 2 -->
                 <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 z-0">
-                    <img src="{{ asset('images/slide-2.jpg') }}" class="w-full h-full object-contain object-center" alt="Promo Slide 2">
+                    <img src="{{ asset('images/slide-2.jpg') }}" class="w-full h-full object-cover md:object-contain object-center" alt="Promo Slide 2">
                 </div>
                 
                 <!-- Slide 3 -->
                 <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 z-0">
-                    <img src="{{ asset('images/slide-3.jpg') }}" class="w-full h-full object-contain object-center" alt="Promo Slide 3">
+                    <img src="{{ asset('images/slide-3.jpg') }}" class="w-full h-full object-cover md:object-contain object-center" alt="Promo Slide 3">
                 </div>
                 
                 <!-- Slide 4 -->
                 <div class="hero-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 z-0">
-                    <img src="{{ asset('images/slide-4.jpg') }}" class="w-full h-full object-contain object-center" alt="Promo Slide 4">
+                    <img src="{{ asset('images/slide-4.jpg') }}" class="w-full h-full object-cover md:object-contain object-center" alt="Promo Slide 4">
                 </div>
 
                 <!-- Indikator Navigasi Bawah -->
